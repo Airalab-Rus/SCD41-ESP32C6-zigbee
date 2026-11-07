@@ -3,7 +3,7 @@ OTA для AIRA CO2 Router (ex-CO₂ sensor) — Zigbee2MQTT
 
 Прошивка: два слота ota_0 / ota_1 (partitions.csv). При OTA join и NVS сохраняются.
 
-Версия в прошивке: src/AiraFirmware.h → AIRA_FW_VERSION (сейчас 0x00010032).
+Версия в прошивке: src/AiraFirmware.h → AIRA_FW_VERSION (сейчас 0x00010033).
 При каждом релизе увеличивайте AIRA_FW_VERSION — иначе Z2M не предложит обновление
 (сравнение идёт по fileVersion из заголовка образа).
 
@@ -14,7 +14,7 @@ OTA для AIRA CO2 Router (ex-CO₂ sensor) — Zigbee2MQTT
 -------------
 1. py -3.13 -m platformio run -e nano_esp32c6_zigbee
 2. py -3.13 scripts/make_ota.py
-   → zigbee2mqtt/ota/co2-sensor-0x00010032.ota
+   → zigbee2mqtt/ota/co2-sensor-0x00010033.ota
 
 Заголовок ZCL OTA (проверено скриптом):
   fileIdentifier   = 0x0BEEF11E  (байты 1E F1 EE 0B)
@@ -23,7 +23,7 @@ OTA для AIRA CO2 Router (ex-CO₂ sensor) — Zigbee2MQTT
   fieldControl     = 0x0000      (без security cred / destination / hw-версий)
   manufacturerCode = 0x131B
   imageType        = 0x0001
-  fileVersion      = 0x00010032
+  fileVersion      = 0x00010033
   totalImageSize   = размер файла целиком
   sub-element      = tag 0x0000 + firmware.bin байт-в-байт
 
@@ -38,8 +38,8 @@ OTA для AIRA CO2 Router (ex-CO₂ sensor) — Zigbee2MQTT
 
 Проверка
 --------
-- Serial 115200: "OTA start" → "OTA finish", затем баннер "=== AIRA CO2 router fw=0x00010032 ===".
-- Z2M: current_firmware_version = 0x00010032.
+- Serial 115200: "OTA start" → "OTA finish", затем баннер "=== AIRA CO2 router fw=0x00010033 ===".
+- Z2M: current_firmware_version = 0x00010033.
 - После OTA reporting/child stats восстанавливаются автоматически (bind повторяется).
 
 Если OTA не стартует

@@ -145,14 +145,11 @@ static void printNeighborStats(const NeighborStats *stats) {
            stats->worstNeighborLqi < 255 ? stats->worstNeighborLqi : 0);
 }
 
+/* LED (GPIO15): в норме погашен; мигает только при ошибке датчика и на Identify. */
+static volatile uint32_t identifyUntilMs = 0;
+
 static void identify(uint16_t time) {
-  static uint8_t blink = 1;
-  if (time == 0) {
-    digitalWrite(led, zigbeeJoined ? HIGH : LOW);
-    return;
-  }
-  digitalWrite(led, blink ? HIGH : LOW);
-  blink = !blink;
+  identifyUntilMs = (time == 0) ? 0 : (millis() + (uint32_t)time * 1000U);
 }
 
 static void refreshZigbeeStats(const Scd4xReading *scd, bool scdValid) {
@@ -306,7 +303,6 @@ void loop() {
     networkReady = true;
     zigbeeJoined = true;
     networkReadyAtMs = now;
-    digitalWrite(led, HIGH);
     if (!reportingTableCleared && airaZbLock(TAG, "resetReportingJoin")) {
       esp_zb_zcl_reset_all_reporting_info();
       airaZbUnlock();
@@ -395,6 +391,25 @@ void loop() {
     bootPressed = false;
     factoryResetDone = false;
   }
+  /* LED: погашен в норме, мигает 2 Гц при ошибке датчика и при Identify. */
+  {
+    static uint32_t lastBlinkMs = 0;
+    static bool blinkOn = false;
+    const bool identifyActive = identifyUntilMs != 0 && (int32_t)(now - identifyUntilMs) < 0;
+    const bool sensorStale = lastScdValid && lastScdMs != 0 && (now - lastScdMs > SCD_STALE_MS);
+    const bool sensorError = !scd4x.isReady() || sensorStale;
+    if (identifyActive || sensorError) {
+      if (now - lastBlinkMs >= 500U) {
+        lastBlinkMs = now;
+        blinkOn = !blinkOn;
+        digitalWrite(led, blinkOn ? HIGH : LOW);
+      }
+    } else if (blinkOn) {
+      blinkOn = false;
+      digitalWrite(led, LOW);
+    }
+  }
+
   esp_task_wdt_reset();
   delay(10);
 }
