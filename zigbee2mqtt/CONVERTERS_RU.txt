@@ -1,0 +1,33 @@
+Какие файлы конвертера нужны (один файл!)
+==========================================
+
+В ПРОЕКТЕ:
+  zigbee2mqtt/external_converters/co2_sensor.mjs   — рабочая копия (это и ставим в Z2M)
+  zigbee2mqtt/converter_backup/co2_sensor.mjs      — копия для install-скрипта
+  (содержимое одинаковое; в HA нужен ровно один .mjs)
+
+НЕ конвертеры (не класть в external_converters):
+  homeassistant/aira_z2m_converter_restore.yaml    — автоматизация HA (запуск install)
+  homeassistant/zigbee_router_ha_package.yaml      — ручные MQTT-сенсоры (fallback)
+  zigbee2mqtt/install_converter_ha.sh              — скрипт копирования
+
+УДАЛИТЬ в HA, если остались (иначе Z2M увидит дубли определений):
+  external_converters/co2_sensor.mjs
+  external_converters/co2_sensor.mjs  (+ .js)
+  external_converters/aira_test_load.mjs
+  external_converters/*.invalid
+
+В HA должно остаться ОДНО:
+  /config/zigbee2mqtt/external_converters/co2_sensor.mjs
+
+configuration.yaml Z2M:
+  external_converters: в Z2M 2.x можно НЕ указывать — папка читается сама.
+  Если указали — только одна строка:
+    - /config/zigbee2mqtt/external_converters/co2_sensor.mjs
+
+Проверка в логе Z2M после старта:
+  Loaded external converter 'co2_sensor.mjs'
+  НЕ должно быть: Invalid external converter
+
+Идентичность устройства (прошивка): manufacturerName «AIRA», modelID «CO₂ sensor» —
+конвертер матчится по fingerprint/zigbeeModel. После смены modelID нужен Re-interview.

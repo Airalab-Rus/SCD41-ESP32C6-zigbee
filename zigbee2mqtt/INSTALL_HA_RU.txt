@@ -1,0 +1,19 @@
+Установка конвертера в Zigbee2MQTT (Home Assistant)
+====================================================
+
+1. Скопировать конвертер:
+
+   zigbee2mqtt/external_converters/co2_sensor.mjs
+     → /config/zigbee2mqtt/external_converters/co2_sensor.mjs
+
+2. Удалить из external_converters старые конвертеры этого устройства, если остались
+   (иначе Z2M увидит два определения): aira_bird.mjs, *.js, *.invalid.
+
+3. Перезапустить Zigbee2MQTT.
+   В логе:  Loaded external converter 'co2_sensor.mjs'
+   Не должно быть: Invalid external converter
+
+4. Z2M → Permit join → на плате нажать BOOT 3 секунды (factory reset Zigbee).
+   Устройство появится как CO2 sensor; если менялась модель — Re-interview.
+
+configuration.yaml Z2M трогать не нужно (кроме настроек своей сети/координатора).

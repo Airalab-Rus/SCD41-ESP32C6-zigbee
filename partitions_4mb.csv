@@ -1,0 +1,10 @@
+# Zigbee ZCZR + OTA, 4 MB flash (ESP32-C6 devkit / SuperMini).
+# Отличие от partitions.csv (8 MB): нет раздела spiffs, zb_storage/zb_fct сдвинуты ниже 0x400000.
+# После смены таблицы — полный erase и re-join.
+# Name,     Type, SubType, Offset,   Size,     Flags
+nvs,        data, nvs,     0x9000,   0x5000,
+otadata,    data, ota,     0xe000,   0x2000,
+ota_0,      app,  ota_0,   0x10000,  0x1C0000,
+ota_1,      app,  ota_1,   0x1D0000, 0x1C0000,
+zb_storage, data, fat,     0x390000, 0x10000,
+zb_fct,     data, fat,     0x3A0000, 0x1000,
