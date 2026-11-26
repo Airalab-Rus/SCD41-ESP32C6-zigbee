@@ -45,7 +45,7 @@ LED
 
 Ожидаемо в Serial (115200)
 --------------------------
-  === AIRA CO2 router fw=0x00010033 ===
+  === AIRA CO2 router fw=0x00010034 ===
   I2C SDA=19 SCL=20 BOOT=9
   SCD4X OK @100kHz
   Zigbee EUI64=0x... factory_new=1

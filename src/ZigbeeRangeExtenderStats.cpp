@@ -16,8 +16,8 @@
 
 static const char *STATS_TAG = "AIRA";
 
-static constexpr uint16_t kSensorReportMinSec = 30;
-static constexpr uint16_t kSensorReportMaxSec = 60;
+static constexpr uint16_t kSensorReportMinSec = 60;
+static constexpr uint16_t kSensorReportMaxSec = 120;
 static constexpr uint16_t kLinkReportMinSec = 30;
 static constexpr uint16_t kLinkReportMaxSec = 60;
 

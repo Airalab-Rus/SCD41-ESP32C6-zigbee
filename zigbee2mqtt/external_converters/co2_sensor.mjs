@@ -18,7 +18,7 @@ const NS = 'zhc:co2_sensor';
 const log = logger;
 
 const STATS_CLUSTER = 0xff00;
-const POLL_SEC = 45;
+const POLL_SEC = 120;
 const POLL_FULL_EVERY = 6;
 const READ_GAP_MS = 300;
 const POLL_GRACE_MS = 60000;

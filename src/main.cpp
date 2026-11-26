@@ -31,8 +31,8 @@
 SET_LOOP_TASK_STACK_SIZE(56 * 1024);
 
 #define ZIGBEE_ENDPOINT 1
-#define CO2_TICK_MS 1000
-#define STATS_TICK_MS 15000
+#define CO2_TICK_MS 30000   /* читаем/публикуем CO2 раз в 30 с */
+#define STATS_TICK_MS 60000  /* статистика соседей раз в минуту */
 #define OTA_QUERY_DELAY_MS 120000
 #define ZIGBEE_INIT_RETRY_MS 500
 #define ZIGBEE_WAIT_LOG_MS 10000

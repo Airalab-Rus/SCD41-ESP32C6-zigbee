@@ -4,14 +4,14 @@
 ![ESP32-C6](https://img.shields.io/badge/MCU-ESP32--C6-red)
 ![Zigbee](https://img.shields.io/badge/Zigbee-3.0%20router-EA5A1E)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Zigbee2MQTT-41BDF5?logo=homeassistant&logoColor=white)
-![Firmware](https://img.shields.io/badge/firmware-0x00010033-success)
+![Firmware](https://img.shields.io/badge/firmware-0x00010034-success)
 
 **CO₂-сенсор на ESP32-C6 с Zigbee-роутером и диагностикой mesh-связи.**
 Датчик Sensirion **SCD41** (CO₂ 400–5000 ppm, температура, влажность) + работа роутером
 (до 20 дочерних узлов) + статистика качества связи детей и соседей — всё через
 **Zigbee2MQTT → Home Assistant**. Полностью локально, без облаков.
 
-Прошивка: `0x00010033` · `modelID = CO₂ sensor` · `manufacturerName = AIRA`.
+Прошивка: `0x00010034` · `modelID = CO₂ sensor` · `manufacturerName = AIRA`.
 
 ---
 
@@ -38,6 +38,8 @@
 - **OTA по Zigbee**: два слота, стандартный ZCL OTA-образ.
 - **Factory reset** кнопкой BOOT (3 с); LED мигает только при ошибке датчика.
 - Авто-восстановление I2C: 50 → 100 → 25 кГц, повторная инициализация при потере датчика.
+- **Низкая нагрузка**: отчёты 60–120 с, статистика соседей 60 с, опрос из Z2M 120 с,
+  чтение SCD41 раз в 30 с — чип не греется от вычислений.
 
 ## Железо
 
@@ -135,11 +137,11 @@ py -3.13 -m platformio device monitor --port COM10 --baud 115200
 ## OTA-обновление
 
 ```powershell
-py -3.13 scripts/make_ota.py     # → zigbee2mqtt/ota/co2-sensor-0x00010033.ota
+py -3.13 scripts/make_ota.py     # → zigbee2mqtt/ota/co2-sensor-0x00010034.ota
 ```
 
 Образ: ZCL OTA, `fileId = 0x0BEEF11E`, `manufacturerCode = 0x131b`, `imageType = 0x0001`,
-`fileVersion = 0x00010033`. Заливка — через Z2M (OTA → Update) или MQTT
+`fileVersion = 0x00010034`. Заливка — через Z2M (OTA → Update) или MQTT
 `zigbee2mqtt/bridge/request/device/ota_update/update`.
 Инструкция: [`zigbee2mqtt/OTA_RU.txt`](zigbee2mqtt/OTA_RU.txt).
 
@@ -151,7 +153,7 @@ py -3.13 scripts/make_ota.py     # → zigbee2mqtt/ota/co2-sensor-0x00010033.ota
 | В COM-порту нет ни строки | чип в загрузчике (BOOT/GPIO9 притянут) | отпустить BOOT, нажать RESET |
 | `partition … exceeds flash chip size` | таблица разделов на 8 МБ на 4-МБ плате | используется `partitions_4mb.csv` |
 | Устройство в сети, но его нет в HA | запись удалена в Z2M, устройство входит по старым ключам | Permit join + factory reset (BOOT 3 с) |
-| `Guru Meditation … zb_zcl_get_next_reporting_info` | reporting на кастомный кластер (`0xFF00`) | прошивка `0x00010033+` |
+| `Guru Meditation … zb_zcl_get_next_reporting_info` | reporting на кастомный кластер (`0xFF00`) | прошивка `0x00010034+` |
 
 Проверка контракта «прошивка ↔ конвертер ↔ документация» без устройства:
 
