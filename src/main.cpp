@@ -50,14 +50,13 @@ SET_LOOP_TASK_STACK_SIZE(56 * 1024);
 
 static const char *TAG = "AIRA";
 
-/* LED статуса: после join горит, при Identify мигает. */
+/* LED статуса (GPIO15): в норме погашен, мигает при ошибке датчика и на Identify. */
 #ifndef AIRA_LED_PIN
 #define AIRA_LED_PIN 15
 #endif
 static const uint8_t led = AIRA_LED_PIN;
 
 static const uint8_t button = BOOT_PIN;
-static volatile bool zigbeeJoined = false;
 static ZigbeeRangeExtenderStats zbStats(ZIGBEE_ENDPOINT);
 static Scd4xSensor scd4x;
 static volatile bool otaRunning = false;
@@ -278,7 +277,6 @@ void loop() {
   if (!ready) {
     if (networkReady) {
       zbStats.onNetworkLost();
-      zigbeeJoined = false;
       digitalWrite(led, LOW);
     }
     networkReady = false;
@@ -301,7 +299,6 @@ void loop() {
     }
   } else if (!networkReady) {
     networkReady = true;
-    zigbeeJoined = true;
     networkReadyAtMs = now;
     if (!reportingTableCleared && airaZbLock(TAG, "resetReportingJoin")) {
       esp_zb_zcl_reset_all_reporting_info();

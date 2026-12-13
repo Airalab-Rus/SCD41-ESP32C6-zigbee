@@ -18,8 +18,6 @@ static const char *STATS_TAG = "AIRA";
 
 static constexpr uint16_t kSensorReportMinSec = 60;
 static constexpr uint16_t kSensorReportMaxSec = 120;
-static constexpr uint16_t kLinkReportMinSec = 30;
-static constexpr uint16_t kLinkReportMaxSec = 60;
 
 static void setReportDstCoordinator(esp_zb_zcl_reporting_info_t *info) {
   info->dst.short_addr = 0x0000;
@@ -196,38 +194,6 @@ static void bindReportingToCoordinator(uint8_t endpoint, const esp_zb_ieee_addr_
   }
 }
 
-bool ZigbeeRangeExtenderStats::setupLinkReporting() {
-  const uint16_t minSec = kLinkReportMinSec;
-  const uint16_t maxSec = kLinkReportMaxSec;
-
-  auto addFloatReporting = [&](uint16_t clusterId, uint16_t attrId) {
-    esp_zb_zcl_reporting_info_t info = {};
-    info.direction = ESP_ZB_ZCL_CMD_DIRECTION_TO_SRV;
-    info.ep = _endpoint;
-    info.cluster_id = clusterId;
-    info.cluster_role = ESP_ZB_ZCL_CLUSTER_SERVER_ROLE;
-    info.attr_id = attrId;
-    info.manuf_code = ESP_ZB_ZCL_ATTR_NON_MANUFACTURER_SPECIFIC;
-    setReportDstCoordinator(&info);
-    info.u.send_info.min_interval = minSec;
-    info.u.send_info.max_interval = maxSec;
-    info.u.send_info.def_min_interval = minSec;
-    info.u.send_info.def_max_interval = maxSec;
-    info.u.send_info.delta.f32 = 1.0f;
-    esp_zb_zcl_update_reporting_info(&info);
-  };
-
-  if (!airaZbLock(STATS_TAG, "setupLinkReporting")) {
-    return false;
-  }
-  addFloatReporting(ESP_ZB_ZCL_CLUSTER_ID_ANALOG_INPUT, ESP_ZB_ZCL_ATTR_ANALOG_INPUT_PRESENT_VALUE_ID);
-  addFloatReporting(ESP_ZB_ZCL_CLUSTER_ID_ANALOG_OUTPUT, ESP_ZB_ZCL_ATTR_ANALOG_OUTPUT_PRESENT_VALUE_ID);
-  addFloatReporting(ESP_ZB_ZCL_CLUSTER_ID_MULTI_INPUT, ESP_ZB_ZCL_ATTR_MULTI_INPUT_PRESENT_VALUE_ID);
-  addFloatReporting(ESP_ZB_ZCL_CLUSTER_ID_MULTI_OUTPUT, ESP_ZB_ZCL_ATTR_MULTI_OUTPUT_PRESENT_VALUE_ID);
-  airaZbUnlock();
-  return true;
-}
-
 void ZigbeeRangeExtenderStats::publishLinkStats(const NeighborStats *stats) {
   if (stats == nullptr) {
     return;
@@ -292,7 +258,7 @@ bool ZigbeeRangeExtenderStats::onZigbeeStarted() {
   /* Link stats — по опросу из Z2M (converter poll), без reporting:
      записи reporting на служебные кластеры роняют ZBOSS. */
   _reporting_configured = true;
-  ESP_LOGI(STATS_TAG, "bind + reporting (std + link) to coordinator configured");
+  ESP_LOGI(STATS_TAG, "bind + standard reporting to coordinator configured");
   return true;
 }
 

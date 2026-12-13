@@ -95,6 +95,9 @@ py -3.13 -m platformio device monitor --port COM10 --baud 115200
   ```
 - Ядро и платформа зафиксированы в `platformio.ini`
   (pioarduino platform 55.03.38 + arduino-esp32 3.3.7).
+- Если PlatformIO Core падает на `littlefs`/`fatfs` (нет бинарных колёс под Python 3.14),
+  создайте venv на **Python 3.11** с `platformio littlefs-python fatfs` и запускайте оттуда,
+  задав `PLATFORMIO_CORE_DIR` в отдельную папку.
 
 ## Zigbee2MQTT
 

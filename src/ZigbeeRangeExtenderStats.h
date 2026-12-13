@@ -57,7 +57,6 @@ private:
   void addLinkStatsClusters();
   void addMeasurementClusters();
   void publishLinkStats(const NeighborStats *stats);
-  bool setupLinkReporting();
   bool setupStandardReporting();
   void setStatsAttr(uint16_t attrId, void *value);
   void publishMeasurements(const NeighborStats *stats);
