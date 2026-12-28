@@ -145,20 +145,41 @@ py -3.13 -m platformio device monitor --port COM10 --baud 115200
 
 ### Иконка устройства
 
-Готовые изображения — в [`homeassistant/device_icons/`](homeassistant/device_icons/):
-`co2_sensor_*.png` (чёрный на белом) и `co2_sensor_dark_*.png` (белый на чёрном), 512 и 1024 px.
+Изображения — в [`homeassistant/device_icons/`](homeassistant/device_icons/):
 
-1. Скопировать на HA:
-   `homeassistant/device_icons/co2_sensor_512.png` → `/config/zigbee2mqtt/device_icons/co2_sensor.png`
-2. В `/config/zigbee2mqtt/configuration.yaml`:
+| Файл | Для чего |
+|---|---|
+| `co2_sensor_transparent_512.png` | **рекомендуемый** для Z2M (512×512, прозрачный фон) |
+| `co2_sensor_512.png` / `_1024.png` | чёрный на белом (README, светлая тема) |
+| `co2_sensor_dark_512.png` / `_1024.png` | белый на чёрном (тёмная тема) |
 
-   ```yaml
-   devices:
-     '0x…':
-       friendly_name: CO2 sensor
-       icon: device_icons/co2_sensor.png
-   ```
-3. Перезапустить Zigbee2MQTT — иконка появится в Zigbee2MQTT и Home Assistant.
+#### Официальный способ Zigbee2MQTT
+
+По документации Z2M поле `icon` принимает либо путь **внутри папки `device_icons`**
+(рядом с `configuration.yaml`), либо полный URL. Другие каталоги запрещены.
+
+1. Скопировать файл на HA:
+   `homeassistant/device_icons/co2_sensor_transparent_512.png`
+   → `/config/zigbee2mqtt/device_icons/co2_sensor.png`
+2. Указать иконку у устройства — любым из двух способов:
+   - в `/config/zigbee2mqtt/configuration.yaml` (Z2M должен быть остановлен):
+
+     ```yaml
+     devices:
+       '0x…':
+         friendly_name: CO2 sensor
+         icon: device_icons/co2_sensor.png
+     ```
+   - или в веб-интерфейсе Z2M: устройство → **Settings** → поле **Icon** →
+     `device_icons/co2_sensor.png` → **Submit**.
+3. Перезапустить Zigbee2MQTT — картинка появится в списке устройств Z2M.
+
+#### Home Assistant
+
+Иконка Z2M отображается в его фронтенде. В самом Home Assistant картинку можно задать
+независимо: положить файл в `/config/www/co2_sensor.png` и указать
+`entity_picture: /local/co2_sensor.png` в `customize.yaml` для нужной сущности
+(или загрузить изображение устройства в настройках устройства, если версия HA это умеет).
 
 ## OTA-обновление
 
