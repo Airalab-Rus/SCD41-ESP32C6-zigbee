@@ -7,7 +7,7 @@
 ![Firmware](https://img.shields.io/badge/firmware-0x00010034-success)
 
 <p align="center">
-  <img src="homeassistant/device_icons/co2_sensor_1024.png" alt="CO₂ sensor" width="200">
+  <img src="homeassistant/device_icons/co2_sensor_512.png" alt="CO₂ sensor" width="200">
 </p>
 
 **CO₂-сенсор на ESP32-C6 с Zigbee-роутером и диагностикой mesh-связи.**
