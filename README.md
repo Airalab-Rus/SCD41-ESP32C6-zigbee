@@ -149,9 +149,9 @@ py -3.13 -m platformio device monitor --port COM10 --baud 115200
 
 | Файл | Для чего |
 |---|---|
-| `co2_sensor_transparent_512.png` | **рекомендуемый** для Z2M (512×512, прозрачный фон) |
-| `co2_sensor_512.png` / `_1024.png` | чёрный на белом (README, светлая тема) |
-| `co2_sensor_dark_512.png` / `_1024.png` | белый на чёрном (тёмная тема) |
+| `co2_sensor_512.png` / `co2_sensor_transparent_512.png` | **основная иконка** (512×512, прозрачный фон) |
+| `co2_sensor_dark_512.png` | белые глифы для тёмной темы |
+| `z2m-contribution/AIRA-CO2-Sensor.png` | та же картинка для PR в zigbee2mqtt.io |
 
 **Иконка уже встроена в конвертер** — `icon:` с публичным URL, поэтому при использовании
 `co2_sensor.mjs` картинка появляется в фронтенде Z2M без копирования файлов.
