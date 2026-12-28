@@ -6,6 +6,10 @@
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Zigbee2MQTT-41BDF5?logo=homeassistant&logoColor=white)
 ![Firmware](https://img.shields.io/badge/firmware-0x00010034-success)
 
+<p align="center">
+  <img src="homeassistant/device_icons/co2_sensor_1024.png" alt="CO₂ sensor" width="200">
+</p>
+
 **CO₂-сенсор на ESP32-C6 с Zigbee-роутером и диагностикой mesh-связи.**
 Датчик Sensirion **SCD41** (CO₂ 400–5000 ppm, температура, влажность) + работа роутером
 (до 20 дочерних узлов) + статистика качества связи детей и соседей — всё через
@@ -23,6 +27,7 @@
 - [Сборка и прошивка](#сборка-и-прошивка)
 - [Zigbee2MQTT](#zigbee2mqtt)
 - [Home Assistant](#home-assistant)
+- [Иконка устройства](#иконка-устройства)
 - [OTA-обновление](#ota-обновление)
 - [Диагностика](#диагностика)
 - [Структура проекта](#структура-проекта)
@@ -137,6 +142,24 @@ py -3.13 -m platformio device monitor --port COM10 --baud 115200
 `direct_children` (0x0000), `worst_child_lqi` (0x0001), `worst_child_rssi` (0x0002),
 `worst_neighbor_lqi` (0x0003), `worst_neighbor_rssi` (0x0004), `children_table` (0x0005).
 
+
+### Иконка устройства
+
+Готовые изображения — в [`homeassistant/device_icons/`](homeassistant/device_icons/):
+`co2_sensor_*.png` (чёрный на белом) и `co2_sensor_dark_*.png` (белый на чёрном), 512 и 1024 px.
+
+1. Скопировать на HA:
+   `homeassistant/device_icons/co2_sensor_512.png` → `/config/zigbee2mqtt/device_icons/co2_sensor.png`
+2. В `/config/zigbee2mqtt/configuration.yaml`:
+
+   ```yaml
+   devices:
+     '0x…':
+       friendly_name: CO2 sensor
+       icon: device_icons/co2_sensor.png
+   ```
+3. Перезапустить Zigbee2MQTT — иконка появится в Zigbee2MQTT и Home Assistant.
+
 ## OTA-обновление
 
 ```powershell
@@ -185,6 +208,8 @@ scripts/capture_eui64.py        — чтение EUI64 из Serial
 zigbee2mqtt/external_converters/co2_sensor.mjs  — конвертер для Zigbee2MQTT
 zigbee2mqtt/converter_backup/                   — копия для установочного скрипта
 zigbee2mqtt/OTA_RU.txt, CONVERTERS_RU.txt, INSTALL_HA_RU.txt
+
+homeassistant/device_icons/  — логотип устройства (для Z2M/HA)
 ```
 
 ## Ограничения
