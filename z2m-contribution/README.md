@@ -1,18 +1,20 @@
 # Пакет для официального добавления в Zigbee2MQTT
 
-## Статус: PR открыты
+## Статус: PR открыты, CI зелёный
 
-| PR | Ссылка |
-|---|---|
-| Определение устройства (ZHC) | https://github.com/Koenkk/zigbee-herdsman-converters/pull/14296 |
-| Картинка устройства (zigbee2mqtt.io) | https://github.com/Koenkk/zigbee2mqtt.io/pull/5853 |
+| PR | Что | Статус |
+|---|---|---|
+| [zigbee-herdsman-converters#14296](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14296) | `src/devices/aira.ts` + регистрация в `src/devices/index.ts` | open, **ci/autofix/pr-title — success**, mergeable_state: clean |
+| [zigbee2mqtt.io#5853](https://github.com/Koenkk/zigbee2mqtt.io/pull/5853) | `public/images/devices/AIRA-CO2-Sensor.png` | open, mergeable: clean |
 
-Открыты 2026-12-28 из форков `ChegurovAnton`. Идут проверки CI (`ci`, `autofix`, `pr-title`).
-Если мейнтейнеры попросят правки — изменения пушатся в ту же ветку форка, PR обновляется сам.
+Что пришлось поправить под текущий ZHC (по логам CI):
 
-
-Здесь всё, что нужно для двух PR в репозитории Koenkk. Файлы готовы — остаётся
-загрузить их через GitHub (нужен твой аккаунт: у меня нет токена на создание PR).
+- `export const definitions` (именованный экспорт), а не `export default`;
+- файл обязан быть зарегистрирован в `src/devices/index.ts` (тест «all definitions are imported»);
+- `onEvent` теперь принимает `event` (`event.type`, `event.data.device`), а не `(type, data, device)`;
+- `ota: true` вместо `{manufacturerCode, imageType}` — образы берутся из OTA-индекса;
+- без `any`: biome падает на `noExplicitAny`, чтение кластеров — литеральными вызовами;
+- `icon` в определении больше не существует (картинка — только через zigbee2mqtt.io/`device_icons`).
 
 ## Состав
 
