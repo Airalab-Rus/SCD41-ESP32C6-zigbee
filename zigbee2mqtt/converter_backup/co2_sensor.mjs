@@ -169,6 +169,8 @@ export default {
     model: 'CO₂ sensor',
     vendor: 'AIRA',
     description: 'Zigbee router + SCD41 (CO2/T/RH) + child link stats',
+    // иконка для фронтенда Z2M: URL обязателен, т.к. device_icons — только локальная папка
+    icon: 'https://raw.githubusercontent.com/Airalab-Rus/SCD41-ESP32C6-zigbee/main/homeassistant/device_icons/co2_sensor_transparent_512.png',
     extend: [
         m.deviceAddCustomCluster('manuSpecificAir', manuSpecificAirCluster),
         m.temperature({reporting: NO_Z2M_CONFIGURE, access: 'STATE', fzConvert: fzTemperature}),
