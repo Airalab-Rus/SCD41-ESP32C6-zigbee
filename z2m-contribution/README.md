@@ -1,20 +1,22 @@
 # Пакет для официального добавления в Zigbee2MQTT
 
-## Статус: PR открыты, CI зелёный
+## Статус: отклонено мейнтейнером (DIY)
 
-| PR | Что | Статус |
-|---|---|---|
-| [zigbee-herdsman-converters#14296](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14296) | `src/devices/aira.ts` + регистрация в `src/devices/index.ts` | open, **ci/autofix/pr-title — success**, mergeable_state: clean |
-| [zigbee2mqtt.io#5853](https://github.com/Koenkk/zigbee2mqtt.io/pull/5853) | `public/images/devices/AIRA-CO2-Sensor.png` | open, mergeable: clean |
+PR закрыты 2026-12-28 без мерджа, комментарий Koenkk:
 
-Что пришлось поправить под текущий ZHC (по логам CI):
+> Since this is a new DiY device, its better that this stays as an external converter
 
-- `export const definitions` (именованный экспорт), а не `export default`;
-- файл обязан быть зарегистрирован в `src/devices/index.ts` (тест «all definitions are imported»);
-- `onEvent` теперь принимает `event` (`event.type`, `event.data.device`), а не `(type, data, device)`;
-- `ota: true` вместо `{manufacturerCode, imageType}` — образы берутся из OTA-индекса;
-- без `any`: biome падает на `noExplicitAny`, чтение кластеров — литеральными вызовами;
-- `icon` в определении больше не существует (картинка — только через zigbee2mqtt.io/`device_icons`).
+| PR | Итог |
+|---|---|
+| [zigbee-herdsman-converters#14296](https://github.com/Koenkk/zigbee-herdsman-converters/pull/14296) | **closed** (CI был зелёный: ci/autofix/device-picture-check ✅) |
+| [zigbee2mqtt.io#5853](https://github.com/Koenkk/zigbee2mqtt.io/pull/5853) | **closed** (картинка не нужна без устройства в каталоге) |
+
+Вывод: официальный каталог Z2M рассчитан на серийные устройства, самодельные платы в него не
+принимают. Рабочий путь для этого проекта — **внешний конвертер** `co2_sensor.mjs`
+(и иконка через `device_icons` / URL в настройках устройства).
+
+Файлы оставлены как заготовка: если когда-нибудь появится серийная версия платы, PR можно
+переоткрыть с тем же `aira.ts` — под текущий ZHC он уже приведён (см. ниже).
 
 ## Состав
 
